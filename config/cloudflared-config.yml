@@ -1,0 +1,11 @@
+tunnel: ad88d03a-d2bb-490a-b576-aa8bdaed6b3a
+credentials-file: /root/.cloudflared/ad88d03a-d2bb-490a-b576-aa8bdaed6b3a.json
+
+ingress:
+  - hostname: pm.devhubinc.com
+    service: https://192.168.1.10:8006
+  - hostname: devhubinc.com
+    service: http://127.0.0.1:80
+  - hostname: www.devhubinc.com
+    service: http://127.0.0.1:80
+  - service: http_status:404
