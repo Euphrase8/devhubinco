@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown, User } from 'lucide-react';
+import AuthButtons from '@/components/auth/AuthButtons';
 
 const navLinks = [
   { name: 'Home', href: '/' },
@@ -117,12 +118,14 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* CTA Button */}
+          {/* Auth & CTA Buttons */}
           <div className="hidden lg:flex items-center gap-4">
+            <AuthButtons variant="navbar" />
             <Link
-              to="/contact"
-              className="btn-primary px-6 py-2.5 rounded-lg text-sm font-semibold text-white relative z-10"
+              to="/auth/login?mode=signup"
+              className="btn-primary px-6 py-2.5 rounded-lg text-sm font-semibold text-white relative z-10 flex items-center gap-2"
             >
+              <User className="w-4 h-4" />
               <span className="relative z-10">Get Started</span>
             </Link>
           </div>
@@ -179,11 +182,13 @@ export default function Navbar() {
                   )}
                 </div>
               ))}
-              <div className="pt-4">
+              <div className="pt-4 space-y-3">
+                <AuthButtons variant="compact" />
                 <Link
-                  to="/contact"
-                  className="btn-primary w-full px-6 py-3 rounded-lg text-sm font-semibold text-white text-center block relative z-10"
+                  to="/auth/login?mode=signup"
+                  className="btn-primary w-full px-6 py-3 rounded-lg text-sm font-semibold text-white text-center block relative z-10 flex items-center justify-center gap-2"
                 >
+                  <User className="w-4 h-4" />
                   <span className="relative z-10">Get Started</span>
                 </Link>
               </div>
