@@ -1,0 +1,53 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main # Trigger the workflow on pushes to the main branch
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20' # Specify your Node.js version
+
+      - name: Install Dependencies
+        run: npm ci # Use npm ci for cleaner installs in CI environments
+
+      - name: Build Project
+        run: npm run build
+        env:
+          NODE_ENV: production # Ensure build is for production
+
+      - name: Deploy to Server
+        uses: appleboy/scp-action@master
+        with:
+          host: 192.168.1.15 # Primary server IP
+          username: root
+          key: ${{ secrets.SSH_PRIVATE_KEY }} # SSH private key for authentication
+          port: 22
+          source: "/home/joachim-euphrase/Projects/devhubinco/dist/" # Local build directory
+          target: "/var/www/devhub/" # Target directory on server
+          rm: true # Remove target files before uploading
+          overwrite: true # Overwrite existing files
+
+      # If primary server deployment fails, attempt secondary server
+      - name: Deploy to Secondary Server (if primary fails)
+        uses: appleboy/scp-action@master
+        if: failure() # Only run if the previous step failed
+        with:
+          host: 192.168.1.12 # Secondary server IP
+          username: root
+          key: ${{ secrets.SSH_PRIVATE_KEY }} # SSH private key for authentication
+          port: 22
+          source: "/home/joachim-euphrase/Projects/devhubinco/dist/"
+          target: "/var/www/devhub/"
+          rm: true
+          overwrite: true
