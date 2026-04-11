@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Smartphone, Globe, Server, Cloud, Wrench } from 'lucide-react';
+import { ArrowRight, Smartphone, Globe, Server, Cloud, Wrench, Database } from 'lucide-react';
 
 const services = [
   {
@@ -9,7 +9,6 @@ const services = [
     description: 'Native and cross-platform mobile experiences using React Native. Full-stack integration with seamless Android and iOS deployment pipelines.',
     technologies: ['React Native', 'TypeScript', 'Node.js', 'PostgreSQL'],
     href: '/services/mobile',
-    color: 'from-blue-500 to-cyan-500',
   },
   {
     icon: Globe,
@@ -17,7 +16,6 @@ const services = [
     description: 'High-performance, SEO-optimized web applications built with modern frameworks. Responsive designs that convert visitors into customers.',
     technologies: ['React', 'PHP', 'Laravel', 'Next.js'],
     href: '/services/web',
-    color: 'from-purple-500 to-pink-500',
   },
   {
     icon: Server,
@@ -25,7 +23,6 @@ const services = [
     description: 'Enterprise-grade custom systems and APIs. Scalable backend architectures powered by Go and Node.js for mission-critical operations.',
     technologies: ['Go', 'Node.js', 'PostgreSQL', 'MongoDB'],
     href: '/services/systems',
-    color: 'from-green-500 to-emerald-500',
   },
   {
     icon: Cloud,
@@ -33,15 +30,20 @@ const services = [
     description: 'VPS-based hosting with robust deployment pipelines. Secure server configuration, monitoring, and 24/7 system availability.',
     technologies: ['Docker', 'Kubernetes', 'Nginx', 'Linux'],
     href: '/services/hosting',
-    color: 'from-orange-500 to-amber-500',
   },
   {
     icon: Wrench,
-    title: 'Hardware Maintenance & Repair',
-    description: 'Professional hardware diagnostics and repair services. Complete maintenance workflows with client request tracking.',
-    technologies: ['Diagnostics', 'Repair', 'Maintenance', 'Support'],
-    href: '/services/hardware',
-    color: 'from-red-500 to-rose-500',
+    title: 'Database Issues',
+    description: 'Professional database diagnostics, optimization, and repair services. Complete database maintenance workflows with performance monitoring.',
+    technologies: ['Diagnostics', 'Optimization', 'Maintenance', 'Performance'],
+    href: '/services/database',
+  },
+  {
+    icon: Database,
+    title: 'API Development & Integration',
+    description: 'Custom RESTful and GraphQL APIs with third-party system integrations. Scalable backend services for modern applications.',
+    technologies: ['REST API', 'GraphQL', 'Node.js', 'Python', 'Integration'],
+    href: '/services/api',
   },
 ];
 
@@ -96,35 +98,35 @@ export default function ServicesSection() {
           viewport={{ once: true }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
         >
-          {services.map((service, index) => (
+          {services.map((service) => (
             <motion.div
               key={service.title}
               variants={itemVariants}
-              className={`group ${index === services.length - 1 && services.length % 3 === 1 ? 'lg:col-start-2' : ''}`}
+              className="group"
             >
               <Link
                 to={service.href}
                 className="block h-full card-elevated p-8 hover:border-devhub-maroon/30 transition-all duration-500 group-hover:-translate-y-2"
               >
                 {/* Icon */}
-                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                  <service.icon className="w-7 h-7 text-white" />
+                <div className="w-14 h-14 rounded-2xl bg-devhub-maroon/20 border border-devhub-maroon/30 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-devhub-maroon/30 transition-all duration-300">
+                  <service.icon className="w-7 h-7 text-devhub-maroon-glow" />
                 </div>
 
                 {/* Content */}
-                <h3 className="text-xl font-semibold text-foreground mb-3 group-hover:text-devhub-maroon-glow transition-colors">
+                <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-devhub-maroon-glow transition-colors">
                   {service.title}
                 </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                <p className="text-muted-foreground text-sm leading-relaxed mb-6 group-hover:text-foreground transition-colors">
                   {service.description}
                 </p>
 
                 {/* Technologies */}
-                <div className="flex flex-wrap gap-2 mb-6">
+                <div className="flex flex-wrap gap-2 mb-8">
                   {service.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="px-3 py-1 text-xs font-medium bg-muted/50 text-muted-foreground rounded-full"
+                      className="px-3 py-1 text-[10px] font-bold bg-muted/20 text-muted-foreground border border-border/30 rounded-lg group-hover:border-devhub-maroon/30 group-hover:text-devhub-maroon-glow transition-all"
                     >
                       {tech}
                     </span>
@@ -132,7 +134,7 @@ export default function ServicesSection() {
                 </div>
 
                 {/* Link */}
-                <div className="flex items-center gap-2 text-sm font-medium text-devhub-maroon group-hover:text-devhub-maroon-glow transition-colors">
+                <div className="flex items-center gap-2 text-sm font-bold text-devhub-maroon group-hover:text-devhub-maroon-glow transition-colors mt-auto">
                   Learn More
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>

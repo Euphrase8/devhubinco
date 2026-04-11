@@ -1,7 +1,7 @@
 import { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Code2, Smartphone, Server, Cloud, Wrench } from 'lucide-react';
+import { ArrowRight, Code2, Smartphone, Server, Cloud, Wrench, Database } from 'lucide-react';
 import TerminalBackground from '@/components/effects/TerminalBackground';
 
 const TanzaniaMap3D = lazy(() => import('@/components/3d/TanzaniaMap3D'));
@@ -53,7 +53,7 @@ export default function HeroSection() {
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6"
           >
             <span className="text-foreground">Building the </span>
-            <span className="text-gradient">Digital Future</span>
+            <span className="text-gradient-maroon">Digital Future</span>
             <br />
             <span className="text-foreground">of </span>
             <span className="text-gradient-maroon">Africa</span>
@@ -98,36 +98,39 @@ export default function HeroSection() {
             </Link>
           </motion.div>
 
-          {/* Service Icons */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="flex flex-wrap items-center justify-center gap-6 md:gap-10"
-          >
-            {[
-              { icon: Smartphone, label: 'Mobile Apps' },
-              { icon: Code2, label: 'Web Development' },
-              { icon: Server, label: 'Systems' },
-              { icon: Cloud, label: 'Infrastructure' },
-              { icon: Wrench, label: 'Hardware' },
-            ].map((item, index) => (
-              <motion.div
-                key={item.label}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
-                className="flex flex-col items-center gap-2 group cursor-pointer"
-              >
-                <div className="p-4 rounded-2xl bg-muted/30 border border-border/50 group-hover:border-devhub-maroon/50 group-hover:bg-devhub-maroon/10 transition-all duration-300">
-                  <item.icon className="w-6 h-6 text-muted-foreground group-hover:text-devhub-maroon-glow transition-colors" />
-                </div>
-                <span className="text-xs text-muted-foreground group-hover:text-foreground transition-colors">
-                  {item.label}
-                </span>
-              </motion.div>
-            ))}
-          </motion.div>
+          {/* Service Icons Circle Layout */}
+          <div className="relative h-[300px] mt-20 flex items-center justify-center">
+            {/* Orbit lines */}
+            <div className="absolute w-[400px] h-[400px] border border-devhub-maroon/10 rounded-full" />
+            <div className="absolute w-[600px] h-[600px] border border-devhub-maroon/5 rounded-full" />
+            
+            <div className="relative w-full max-w-2xl flex flex-wrap items-center justify-center gap-4 sm:gap-8">
+              {[
+                { icon: Smartphone, label: 'Mobile Apps' },
+                { icon: Code2, label: 'Web Development' },
+                { icon: Server, label: 'Systems' },
+                { icon: Cloud, label: 'Infrastructure' },
+                { icon: Wrench, label: 'Hardware' },
+                { icon: Database, label: 'API Services' },
+              ].map((item, index) => (
+                <motion.div
+                  key={item.label}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  whileHover={{ scale: 1.1, translateY: -5 }}
+                  transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
+                  className="flex flex-col items-center gap-2 group cursor-pointer z-10"
+                >
+                  <div className="p-4 rounded-2xl bg-muted/20 border border-border/30 backdrop-blur-sm group-hover:border-devhub-maroon/50 group-hover:bg-devhub-maroon/10 transition-all duration-300">
+                    <item.icon className="w-6 h-6 text-muted-foreground group-hover:text-devhub-maroon-glow transition-colors" />
+                  </div>
+                  <span className="text-[10px] md:text-xs text-muted-foreground group-hover:text-foreground transition-colors uppercase tracking-wider font-medium">
+                    {item.label}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 

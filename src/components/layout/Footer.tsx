@@ -7,7 +7,8 @@ const footerLinks = {
     { name: 'Web Development', href: '/services/web' },
     { name: 'System Development', href: '/services/systems' },
     { name: 'Hosting & Infrastructure', href: '/services/hosting' },
-    { name: 'Hardware Maintenance', href: '/services/hardware' },
+    { name: 'Database Solutions', href: '/services/database' },
+    { name: 'API Development', href: '/services/api' },
   ],
   company: [
     { name: 'About Us', href: '/about' },
@@ -26,6 +27,24 @@ const footerLinks = {
 export default function Footer() {
   return (
     <footer className="relative bg-devhub-navy border-t border-border/30">
+      {/* Status Bar */}
+      <div className="border-b border-border/30 bg-background/50 backdrop-blur-sm">
+        <div className="container-wide py-4 flex flex-wrap items-center justify-center gap-6 md:gap-12">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">Available for new projects</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-devhub-maroon animate-pulse" />
+            <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">Based in Tanzania</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
+            <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">Serving clients globally</span>
+          </div>
+        </div>
+      </div>
+
       {/* Grid background */}
       <div className="absolute inset-0 bg-grid opacity-20" />
       
@@ -52,11 +71,11 @@ export default function Footer() {
 
             <div className="space-y-3">
               <a 
-                href="mailto:hello@devhub.co.tz" 
+                href="mailto:hello@devhubinc.com" 
                 className="flex items-center gap-3 text-sm text-muted-foreground hover:text-devhub-maroon-glow transition-colors"
               >
                 <Mail className="w-4 h-4" />
-                hello@devhub.co.tz
+                hello@devhubinc.com
               </a>
               <a 
                 href="tel:+255123456789" 

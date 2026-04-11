@@ -6,19 +6,22 @@ import { Menu, X, ChevronDown } from 'lucide-react';
 const navLinks = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/about' },
-  { 
-    name: 'Services', 
+  {
+    name: 'Services',
     href: '/services',
     submenu: [
       { name: 'Mobile Development', href: '/services/mobile' },
       { name: 'Web Development', href: '/services/web' },
       { name: 'System Development', href: '/services/systems' },
       { name: 'Hosting & Infrastructure', href: '/services/hosting' },
-      { name: 'Hardware Maintenance', href: '/services/hardware' },
-    ]
+      { name: 'Database Solutions', href: '/services/database' },
+      { name: 'API Development', href: '/services/api' },
+    ],
   },
   { name: 'Portfolio', href: '/portfolio' },
   { name: 'Team', href: '/team' },
+  { name: 'Blog', href: '/blog' },
+  { name: 'Docs', href: '/docs' },
   { name: 'Contact', href: '/contact' },
 ];
 

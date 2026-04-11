@@ -1,29 +1,30 @@
 import { motion } from 'framer-motion';
+import { Code2, Server, Database, Cloud } from 'lucide-react';
 
 const techStack = {
   frontend: [
     { name: 'React', level: 95 },
-    { name: 'React Native', level: 90 },
+    { name: 'React Native', level: 80 },
     { name: 'TypeScript', level: 92 },
-    { name: 'PHP', level: 85 },
+    { name: 'Next.js', level: 88 },
   ],
   backend: [
-    { name: 'Go (Golang)', level: 88 },
     { name: 'Node.js', level: 93 },
-    { name: 'Laravel', level: 87 },
+    { name: 'Python', level: 90 },
+    { name: 'Go (Golang)', level: 88 },
     { name: 'Express.js', level: 90 },
   ],
   database: [
     { name: 'PostgreSQL', level: 92 },
-    { name: 'MongoDB', level: 88 },
+    { name: 'MongoDB', level: 96 },
     { name: 'Redis', level: 85 },
     { name: 'MySQL', level: 90 },
   ],
   infrastructure: [
     { name: 'Docker', level: 90 },
-    { name: 'Linux/VPS', level: 93 },
-    { name: 'Nginx', level: 88 },
-    { name: 'WebSockets', level: 85 },
+    { name: 'AWS/Azure', level: 88 },
+    { name: 'CI/CD', level: 85 },
+    { name: 'Kubernetes', level: 82 },
   ],
 };
 
@@ -42,39 +43,37 @@ const itemVariants = {
 
 interface TechCategoryProps {
   title: string;
+  icon: any;
   technologies: { name: string; level: number }[];
-  color: string;
 }
 
-function TechCategory({ title, technologies, color }: TechCategoryProps) {
+function TechCategory({ title, icon: Icon, technologies }: TechCategoryProps) {
   return (
     <motion.div
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
-      className="space-y-4"
+      className="space-y-6"
     >
-      <h3 className={`text-lg font-semibold ${color}`}>{title}</h3>
-      <div className="space-y-3">
+      <div className="flex items-center gap-3 mb-6">
+        <Icon className="w-6 h-6 text-devhub-maroon-glow" />
+        <h3 className="text-xl font-bold text-foreground">{title}</h3>
+      </div>
+      <div className="space-y-6">
         {technologies.map((tech) => (
-          <motion.div key={tech.name} variants={itemVariants}>
-            <div className="flex justify-between text-sm mb-1">
-              <span className="text-foreground font-medium">{tech.name}</span>
-              <span className="text-muted-foreground">{tech.level}%</span>
+          <motion.div key={tech.name} variants={itemVariants} className="space-y-2">
+            <div className="flex justify-between text-sm">
+              <span className="text-foreground font-semibold">{tech.name}</span>
+              <span className="text-devhub-maroon-glow font-bold">{tech.level}%</span>
             </div>
-            <div className="h-2 bg-muted/50 rounded-full overflow-hidden">
+            <div className="h-1.5 bg-muted/30 rounded-full overflow-hidden">
               <motion.div
                 initial={{ width: 0 }}
                 whileInView={{ width: `${tech.level}%` }}
                 viewport={{ once: true }}
                 transition={{ duration: 1, delay: 0.2 }}
-                className={`h-full rounded-full bg-gradient-to-r ${
-                  color === 'text-blue-400' ? 'from-blue-500 to-cyan-500' :
-                  color === 'text-green-400' ? 'from-green-500 to-emerald-500' :
-                  color === 'text-purple-400' ? 'from-purple-500 to-pink-500' :
-                  'from-orange-500 to-amber-500'
-                }`}
+                className="h-full rounded-full bg-gradient-to-r from-devhub-maroon to-devhub-maroon-glow"
               />
             </div>
           </motion.div>
@@ -119,23 +118,23 @@ export default function TechStackSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           <TechCategory
             title="Frontend"
+            icon={Code2}
             technologies={techStack.frontend}
-            color="text-blue-400"
           />
           <TechCategory
             title="Backend"
+            icon={Server}
             technologies={techStack.backend}
-            color="text-green-400"
           />
           <TechCategory
             title="Database"
+            icon={Database}
             technologies={techStack.database}
-            color="text-purple-400"
           />
           <TechCategory
             title="Infrastructure"
+            icon={Cloud}
             technologies={techStack.infrastructure}
-            color="text-orange-400"
           />
         </div>
 
@@ -156,11 +155,12 @@ export default function TechStackSection() {
                 key={tech}
                 initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
+                whileHover={{ scale: 1.05, borderColor: 'hsl(var(--devhub-maroon))', backgroundColor: 'hsl(var(--devhub-navy-light))' }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.05 }}
-                className="px-6 py-3 rounded-xl bg-muted/20 border border-border/30 hover:border-devhub-maroon/30 hover:bg-devhub-maroon/5 transition-all duration-300 cursor-default"
+                className="px-8 py-3 rounded-xl bg-devhub-navy/50 border border-border/30 transition-all duration-300 cursor-default"
               >
-                <span className="font-mono text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <span className="font-mono text-sm text-foreground">
                   {tech}
                 </span>
               </motion.div>
