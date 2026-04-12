@@ -33,10 +33,11 @@ jobs:
           username: root
           key: ${{ secrets.SSH_PRIVATE_KEY }} # SSH private key for authentication
           port: 22
-          source: "/home/joachim-euphrase/Projects/devhubinco/dist/" # Local build directory
+          source: "dist/*" # Use relative path for GitHub Actions environment
           target: "/var/www/devhub/" # Target directory on server
           rm: true # Remove target files before uploading
           overwrite: true # Overwrite existing files
+          strip_components: 1 # Remove the 'dist/' prefix to put contents directly in target
 
       # If primary server deployment fails, attempt secondary server
       - name: Deploy to Secondary Server (if primary fails)
@@ -47,7 +48,8 @@ jobs:
           username: root
           key: ${{ secrets.SSH_PRIVATE_KEY }} # SSH private key for authentication
           port: 22
-          source: "/home/joachim-euphrase/Projects/devhubinco/dist/"
+          source: "dist/*"
           target: "/var/www/devhub/"
           rm: true
           overwrite: true
+          strip_components: 1
