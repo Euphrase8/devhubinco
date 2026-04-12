@@ -148,7 +148,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="text-xl font-semibold text-foreground">Send a Message</h3>
-                      <p className="text-sm text-muted-foreground">Fill out the form below</p>
+                      <p className="text-sm text-muted-foreground">Fill out the form below to start your journey</p>
                     </div>
                   </div>
 
@@ -163,7 +163,7 @@ export default function Contact() {
                           required
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className="w-full px-4 py-3 rounded-xl bg-muted/30 border border-border focus:border-devhub-maroon focus:ring-1 focus:ring-devhub-maroon outline-none transition-colors text-foreground"
+                          className="w-full px-4 py-3 rounded-xl bg-muted/30 border border-border/50 focus:border-devhub-maroon focus:ring-1 focus:ring-devhub-maroon outline-none transition-all text-foreground"
                           placeholder="John Doe"
                         />
                       </div>
@@ -176,7 +176,7 @@ export default function Contact() {
                           required
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full px-4 py-3 rounded-xl bg-muted/30 border border-border focus:border-devhub-maroon focus:ring-1 focus:ring-devhub-maroon outline-none transition-colors text-foreground"
+                          className="w-full px-4 py-3 rounded-xl bg-muted/30 border border-border/50 focus:border-devhub-maroon focus:ring-1 focus:ring-devhub-maroon outline-none transition-all text-foreground"
                           placeholder="john@example.com"
                         />
                       </div>
@@ -185,32 +185,34 @@ export default function Contact() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
                         <label className="block text-sm font-medium text-foreground mb-2">
-                          Company
+                          Company / Organization
                         </label>
                         <input
                           type="text"
                           value={formData.company}
                           onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                          className="w-full px-4 py-3 rounded-xl bg-muted/30 border border-border focus:border-devhub-maroon focus:ring-1 focus:ring-devhub-maroon outline-none transition-colors text-foreground"
+                          className="w-full px-4 py-3 rounded-xl bg-muted/30 border border-border/50 focus:border-devhub-maroon focus:ring-1 focus:ring-devhub-maroon outline-none transition-all text-foreground"
                           placeholder="Your Company"
                         />
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-foreground mb-2">
-                          Service Interested In
+                          Interested In *
                         </label>
                         <select
+                          required
                           value={formData.service}
                           onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                          className="w-full px-4 py-3 rounded-xl bg-muted/30 border border-border focus:border-devhub-maroon focus:ring-1 focus:ring-devhub-maroon outline-none transition-colors text-foreground"
+                          className="w-full px-4 py-3 rounded-xl bg-muted/30 border border-border/50 focus:border-devhub-maroon focus:ring-1 focus:ring-devhub-maroon outline-none transition-all text-foreground appearance-none"
                         >
-                          <option value="">Select a service</option>
-                          <option value="mobile">Mobile Development</option>
-                          <option value="web">Web Development</option>
-                          <option value="systems">System Development</option>
-                          <option value="hosting">Hosting & Infrastructure</option>
-                          <option value="hardware">Hardware Maintenance</option>
-                          <option value="other">Other</option>
+                          <option value="" className="bg-devhub-navy">Select a service</option>
+                          <option value="mobile" className="bg-devhub-navy">Mobile App Development</option>
+                          <option value="web" className="bg-devhub-navy">Web Development</option>
+                          <option value="systems" className="bg-devhub-navy">System Development (ERP/CRM)</option>
+                          <option value="hosting" className="bg-devhub-navy">Cloud Hosting & VPS</option>
+                          <option value="database" className="bg-devhub-navy">Database Solutions</option>
+                          <option value="api" className="bg-devhub-navy">API Development & Integration</option>
+                          <option value="other" className="bg-devhub-navy">Other Solutions</option>
                         </select>
                       </div>
                     </div>

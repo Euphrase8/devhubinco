@@ -54,12 +54,11 @@ export default function PreviewModal({ project, onClose }: PreviewModalProps) {
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.92, opacity: 0, y: 24 }}
           transition={{ type: 'spring', damping: 28, stiffness: 320 }}
-          className="relative w-full max-w-6xl bg-devhub-navy border border-border/50 rounded-2xl overflow-hidden shadow-2xl flex flex-col"
-          style={{ maxHeight: '90vh' }}
+          className="relative w-full max-w-6xl h-[85vh] bg-devhub-navy border border-border/50 rounded-3xl overflow-hidden shadow-[0_0_100px_-20px_rgba(0,0,0,0.5)] flex flex-col"
           onClick={e => e.stopPropagation()}
         >
           {/* ── Header / Browser Bar ── */}
-          <div className="flex items-center gap-3 px-5 py-3 border-b border-border/30 bg-black/30 flex-shrink-0">
+          <div className="flex items-center gap-3 px-4 py-2 border-b border-border/20 bg-background/50 backdrop-blur-xl flex-shrink-0">
             {/* Traffic lights */}
             <div className="flex gap-1.5">
               <button
@@ -104,7 +103,7 @@ export default function PreviewModal({ project, onClose }: PreviewModalProps) {
           </div>
 
           {/* ── iframe Area ── */}
-          <div className="relative flex-1 min-h-0" style={{ height: '75vh' }}>
+          <div className="relative flex-1 bg-black/20">
             {/* Loading skeleton */}
             {loadState === 'loading' && (
               <div className="absolute inset-0 z-10 bg-devhub-navy flex flex-col items-center justify-center gap-4">
@@ -166,7 +165,7 @@ export default function PreviewModal({ project, onClose }: PreviewModalProps) {
           </div>
 
           {/* ── Footer ── */}
-          <div className="flex items-center justify-between px-5 py-3 border-t border-border/30 bg-black/20 flex-shrink-0">
+          <div className="flex items-center justify-between px-5 py-2.5 border-t border-border/20 bg-background/50 backdrop-blur-xl flex-shrink-0">
             <div>
               <p className="text-sm font-bold text-foreground">{project.name}</p>
               <p className="text-xs text-muted-foreground">{project.category} · {project.year} · {project.industry}</p>
