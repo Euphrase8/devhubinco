@@ -3,11 +3,11 @@ name: CI/CD Pipeline
 on:
   push:
     branches:
-      - main # Trigger the workflow on pushes to the main branch
+      - main
 
 jobs:
   build-and-deploy:
-    runs-on: self-hosted # REQUIRED for local network IPs like 192.168.x.x
+    runs-on: self-hosted # Running directly on the target server
 
     steps:
       - name: Checkout Repository
@@ -16,40 +16,26 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: '20' # Specify your Node.js version
+          node-version: '20'
 
       - name: Install Dependencies
-        run: npm ci # Use npm ci for cleaner installs in CI environments
+        run: npm ci
 
       - name: Build Project
         run: npm run build
         env:
-          NODE_ENV: production # Ensure build is for production
+          NODE_ENV: production
 
-      - name: Deploy to Server
-        uses: appleboy/scp-action@master
-        with:
-          host: 192.168.1.15 # Primary server IP
-          username: root
-          password: ${{ secrets.SSH_PASSWORD }} # Using password as requested
-          port: 22
-          source: "dist/*" # Use relative path for GitHub Actions environment
-          target: "/var/www/devhub/" # Target directory on server
-          rm: true # Remove target files before uploading
-          overwrite: true # Overwrite existing files
-          strip_components: 1 # Remove the 'dist/' prefix to put contents directly in target
-
-      # If primary server deployment fails, attempt secondary server
-      - name: Deploy to Secondary Server (if primary fails)
-        uses: appleboy/scp-action@master
-        if: failure() # Only run if the previous step failed
-        with:
-          host: 192.168.1.12 # Secondary server IP
-          username: root
-          password: ${{ secrets.SSH_PASSWORD }}
-          port: 22
-          source: "dist/*"
-          target: "/var/www/devhub/"
-          rm: true
-          overwrite: true
-          strip_components: 1
+      - name: Deploy to Local Web Directory
+        run: |
+          # Ensure target directory exists
+          sudo mkdir -p /var/www/devhub/
+          
+          # Sync build files to web directory
+          # Using rsync for efficient updates. 
+          # We use sudo because /var/www/ usually requires root permissions.
+          sudo rsync -av --delete dist/ /var/www/devhub/
+          
+          # Clean up permissions
+          sudo chown -R www-data:www-data /var/www/devhub/
+          sudo chmod -R 755 /var/www/devhub/
