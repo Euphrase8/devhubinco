@@ -7,7 +7,7 @@ on:
 
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted # REQUIRED for local network IPs like 192.168.x.x
 
     steps:
       - name: Checkout Repository
@@ -31,7 +31,7 @@ jobs:
         with:
           host: 192.168.1.15 # Primary server IP
           username: root
-          key: ${{ secrets.SSH_PRIVATE_KEY }} # SSH private key for authentication
+          password: ${{ secrets.SSH_PASSWORD }} # Using password as requested
           port: 22
           source: "dist/*" # Use relative path for GitHub Actions environment
           target: "/var/www/devhub/" # Target directory on server
@@ -46,7 +46,7 @@ jobs:
         with:
           host: 192.168.1.12 # Secondary server IP
           username: root
-          key: ${{ secrets.SSH_PRIVATE_KEY }} # SSH private key for authentication
+          password: ${{ secrets.SSH_PASSWORD }}
           port: 22
           source: "dist/*"
           target: "/var/www/devhub/"
